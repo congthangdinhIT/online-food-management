@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Orders Management - FOS</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/order-style.css}">
+
+</head>
+<body>
+
+<div th:replace="~{layer/header :: header(pageTitle='Orders Management')}"></div>
+<div th:replace="~{layer/sidebar :: sidebar(activePage='orders')}"></div>
+
+<div class="app-main-content">
+    <div class="container-custom">
+
+        <div class="page-header">
+            <h1 class="page-title">
+                <i class="fas fa-cart-shopping icon-blue"></i> Orders Management
+            </h1>
+        </div>
+
+        <div class="stats-grid">
+            <div class="card-stat">
+                <i class="fa-solid fa-file-invoice stat-icon"></i>
+                <p class="stat-label">Total Orders</p>
+                <p class="stat-value" th:text="${totalOrders}">0</p>
+                <p class="text-xs text-yellow-600 mt-2 font-semibold">Orders</p>
+            </div>
+            <div class="card-stat">
+                <i class="fa-solid fa-coins stat-icon"></i>
+                <p class="stat-label">Pending</p>
+                <p class="stat-value value-yellow" th:text="${pendingCount}">0</p>
+                <p class="text-xs text-gray-400 mt-2 font-semibold">Waitting Approval</p>
+            </div>
+            <div class="card-stat">
+                <i class="fa-solid fa-circle-xmark stat-icon"></i>
+                <p class="stat-label">Cancelled</p>
+                <p class="stat-value value-red" th:text="${cancelledCount}">0</p>
+                <p class="text-xs text-red-400 mt-2 font-semibold">Cancel Orders</p>
+            </div>
+            <div class="card-stat">
+                <i class="fa-solid fa-circle-check stat-icon"></i>
+                <p class="stat-label">Completed</p>
+                <p class="stat-value value-green" th:text="${completedCount}">0</p>
+                <p class="text-xs text-gray-400 mt-2 font-semibold">Success</p>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <div class="table-header">
+                <h2 class="table-title">Order List</h2>
+                <p class="text-xs text-gray-400">Review and update customer order status</p>
+            </div>
+            <div class="table-responsive">
+                <table class="order-table">
+                    <thead>
+                    <tr>
+                        <th>Odr.No</th>
+                        <th>Order Details</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th style="text-align:center;">Action</th>
+                        <th>Quick Change (Dev)</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="order : ${orders}">
+                        <td class="text-id">
+                            <a th:href="@{/orderprocess/detail/{id}(id=${order.id})}"
+                               th:text="'#' + ${order.id}" class="order-link"></a>
+                        </td>
+                        <td>
+                            <div th:each="item : ${order.orderItems}" class="mb-1">
+                                <span class="font-bold text-gray-800 text-sm" th:text="${item.foodItem.name}"></span>
+                                <span class="ms-1 text-xs text-gray-400" th:text="'x' + ${item.quantity}"></span>
+                            </div>
+                        </td>
+                        <td class="text-sm text-gray-500 font-medium">
+                            <span th:text="${#temporals.format(order.createdAt, 'dd-MM-yyyy HH:mm')}"></span>
+                        </td>
+                        <td>
+                            <span th:if="${order.currentStatus.name() == 'PENDING'}"   class="badge badge-pending">PENDING</span>
+                            <span th:if="${order.currentStatus.name() == 'CONFIRMED'}" class="badge badge-confirmed">CONFIRMED</span>
+                            <span th:if="${order.currentStatus.name() == 'SHIPPING'}"  class="badge badge-shipping">SHIPPING</span>
+                            <span th:if="${order.currentStatus.name() == 'COMPLETED'}" class="badge badge-completed">COMPLETED</span>
+                            <span th:if="${order.currentStatus.name() == 'CANCELLED'}" class="badge badge-cancelled">CANCELLED</span>
+                        </td>
+                        <td class="text-center">
+                            <div th:if="${order.currentStatus.name() == 'PENDING'}" class="btn-action-group">
+                                <form th:action="@{/orderprocess/update-status}" method="post" class="m-0">
+                                    <input type="hidden" name="orderId" th:value="${order.id}"/>
+                                    <input type="hidden" name="newStatus" value="CONFIRMED"/>
+                                    <button type="submit" class="btn-confirm-label" th:onclick="return confirm('Xác nhận đơn hàng?')">Confirm</button>
+                                </form>
+                                <form th:action="@{/orderprocess/update-status}" method="post" class="m-0">
+                                    <input type="hidden" name="orderId" th:value="${order.id}"/>
+                                    <input type="hidden" name="newStatus" value="CANCELLED"/>
+                                    <button type="submit" class="btn-cancel-label" th:onclick="return confirm('Hủy đơn hàng?')">Cancel</button>
+                                </form>
+                            </div>
+                            <div th:if="${order.currentStatus.name() == 'CONFIRMED'}" class="shipping-workflow-flex">
+                                <form th:action="@{/orderprocess/update-status}" method="post" class="shipping-main-form">
+                                    <input type="hidden" name="orderId" th:value="${order.id}"/>
+                                    <input type="hidden" name="newStatus" value="SHIPPING"/>
+                                    <div class="time-input-container">
+                                        <span class="shipping-label-text">Estimated Time Delivery</span>
+                                        <div class="time-inputs-row">
+                                            <div class="time-box-wrapper">
+                                                <input type="number" name="estMinutes" placeholder="00" min="0" class="time-field">
+                                                <span class="time-unit">Min</span>
+                                            </div>
+                                            <span class="time-separator">:</span>
+                                            <div class="time-box-wrapper">
+                                                <input type="number" name="estSeconds" placeholder="00" min="0" max="59" required class="time-field">
+                                                <span class="time-unit">Sec</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn-shipping-start" th:onclick="return confirm('Start shipping?')">Start Shipping</button>
+                                </form>
+                            </div>
+                            <div th:if="${order.currentStatus.name() == 'SHIPPING'}" class="countdown-container">
+                                <span class="shipping-label-text">Estimated Time Delivery</span>
+                                <div class="countdown-timer" th:data-expire="${order.estimatedArrivalTime}" th:id="'timer-' + ${order.id}">
+                                    <span class="time-part">00</span>:<span class="time-part">00</span>
+                                </div>
+                                <div class="text-xs text-gray-400 italic hidden" th:id="'msg-' + ${order.id}">
+                                    Waiting for delivery confirmation !
+                                </div>
+                            </div>
+                            <div th:if="${order.currentStatus.name() == 'COMPLETED' || order.currentStatus.name() == 'CANCELLED'}">
+                                <span class="text-xs text-gray-400 italic">Order Finished</span>
+                            </div>
+                        </td>
+                        <td>
+                            <form th:action="@{/orderprocess/update-status}" method="post" class="m-0">
+                                <input type="hidden" name="orderId" th:value="${order.id}"/>
+                                <select name="newStatus" class="dev-status-select" onchange="this.form.submit()">
+                                    <option value="" disabled>Change...</option>
+                                    <option value="PENDING"    th:selected="${order.currentStatus.name() == 'PENDING'}">PENDING</option>
+                                    <option value="CONFIRMED"  th:selected="${order.currentStatus.name() == 'CONFIRMED'}">CONFIRMED</option>
+                                    <option value="SHIPPING"   th:selected="${order.currentStatus.name() == 'SHIPPING'}">SHIPPING</option>
+                                    <option value="COMPLETED"  th:selected="${order.currentStatus.name() == 'COMPLETED'}">COMPLETED</option>
+                                    <option value="CANCELLED"  th:selected="${order.currentStatus.name() == 'CANCELLED'}">CANCELLED</option>
+                                </select>
+                            </form>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script th:src="@{/js/order-status-history.js}"></script>
+</body>
+</html>

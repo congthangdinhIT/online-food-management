@@ -1,0 +1,93 @@
+/* --- Tinh chỉnh từ UI Foodie --- */
+:root {
+    --primary: #FF4757;
+    --dark: #2F3542;
+    --radius: 20px;
+    --shadow: 0 8px 24px rgba(0,0,0,0.05);
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #fcfcfd;
+    color: var(--dark);
+}
+
+.fw-800 { font-weight: 800; }
+.fw-600 { font-weight: 600; }
+
+/* Order Card */
+.order-item-card {
+    background: white;
+    border-radius: var(--radius);
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.order-item-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08) !important;
+    border-color: rgba(255, 71, 87, 0.1);
+}
+
+.order-icon-box {
+    width: 48px;
+    height: 48px;
+    background: #f8f9fa;
+    color: var(--primary);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+
+/* Status Badges - Tinh chỉnh lại màu sắc cho sang hơn */
+.status-badge {
+    font-size: 0.7rem;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-weight: 800;
+    display: inline-block;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-pending { background-color: #FFF9E5; color: #B7791F; }
+.status-confirmed { background-color: #EBF4FF; color: #2B6CB0; }
+.status-shipping { background-color: #E6FFFA; color: #2C7A7B; }
+.status-arrived { background-color: #F0FFF4; color: #2F855A; }
+.status-completed { background-color: #2ed573; color: #ffffff; }
+.status-cancelled { background-color: #343a40; color: #ffffff; }
+
+.estimated-info {
+    font-size: 0.75rem;
+    color: #718096;
+}
+
+/* Button Custom */
+.btn-sm-custom {
+    padding: 8px 20px;
+    font-size: 0.85rem;
+}
+
+.btn-light {
+    background-color: #f8f9fa;
+    border-color: #f1f3f5;
+    color: var(--dark);
+}
+
+.btn-light:hover {
+    background-color: #edf2f7;
+    color: var(--primary);
+}
+
+/* Responsive fixes */
+@media (max-width: 768px) {
+    .order-item-card {
+        text-align: left;
+    }
+    .btn-sm-custom {
+        width: 100%;
+        margin-bottom: 5px;
+    }
+}

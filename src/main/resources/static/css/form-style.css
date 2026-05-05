@@ -1,0 +1,324 @@
+/* ═══════════════════════════════════════════════════════════
+   form-style.css  —  CSS DÙNG CHUNG cho các trang Form
+   Áp dụng cho: category-form, food-form, và các form tương tự
+   CSS layout/header/sidebar nằm trong layout.css
+═══════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────
+   Page Header
+───────────────────────────────────────── */
+.container-custom {
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.75rem;
+}
+
+.page-title {
+    font-size: 1.5rem !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.025em !important;
+    color: #0f172a !important;
+    display: flex;
+    align-items: center;
+}
+
+.icon-orange { margin-right: 12px; color: #ea580c; }
+
+/* ─────────────────────────────────────────
+   Form Card
+───────────────────────────────────────── */
+.form-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.04);
+    overflow: hidden;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.form-card-header {
+    padding: 1.25rem 1.75rem;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.form-card-title {
+    font-size: 1.125rem !important;
+    font-weight: 700 !important;
+    color: #1e293b;
+    margin: 0;
+}
+
+.form-card-subtitle {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    margin-top: 2px;
+}
+
+.form-card-body {
+    padding: 1.75rem;
+}
+
+/* ─────────────────────────────────────────
+   Form Groups
+───────────────────────────────────────── */
+.form-group {
+    margin-bottom: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-label {
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.form-label .required {
+    color: #dc2626;
+    margin-left: 2px;
+}
+
+/* ─────────────────────────────────────────
+   Text Input
+───────────────────────────────────────── */
+.form-input {
+    height: 42px;
+    width: 100%;
+    padding: 0 14px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #1e293b;
+    background: #fff;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    font-family: 'Inter', sans-serif;
+    box-sizing: border-box;
+}
+
+.form-input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.form-input::placeholder {
+    color: #cbd5e1;
+    font-weight: 400;
+}
+
+.form-input.is-error {
+    border-color: #dc2626;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.08);
+}
+
+/* ─────────────────────────────────────────
+   Textarea
+───────────────────────────────────────── */
+.form-textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #1e293b;
+    background: #fff;
+    outline: none;
+    resize: vertical;
+    min-height: 100px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    font-family: 'Inter', sans-serif;
+    box-sizing: border-box;
+}
+
+.form-textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* ─────────────────────────────────────────
+   Select
+───────────────────────────────────────── */
+.form-select {
+    height: 42px;
+    width: 100%;
+    padding: 0 14px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #1e293b;
+    background: #fff;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    font-family: 'Inter', sans-serif;
+    box-sizing: border-box;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2394a3b8' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+}
+
+.form-select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* ─────────────────────────────────────────
+   Checkbox Toggle
+───────────────────────────────────────── */
+.form-check {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+    user-select: none;
+}
+
+.form-check:hover {
+    border-color: #cbd5e1;
+    background: #f1f5f9;
+}
+
+.form-check input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #2563eb;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.form-check-label {
+    font-size: 0.875rem !important;
+    font-weight: 600 !important;
+    color: #475569;
+    cursor: pointer;
+    margin: 0;
+}
+
+.form-check-desc {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    margin-top: 2px;
+}
+
+/* ─────────────────────────────────────────
+   Error Message
+───────────────────────────────────────── */
+.form-error {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #dc2626;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.form-error::before {
+    content: "\f071";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 0.65rem;
+}
+
+/* ─────────────────────────────────────────
+   Form Divider
+───────────────────────────────────────── */
+.form-divider {
+    height: 1px;
+    background: #f1f5f9;
+    margin: 1.5rem 0;
+}
+
+/* ─────────────────────────────────────────
+   Form Actions (button row)
+───────────────────────────────────────── */
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 1.75rem;
+}
+
+.btn-save {
+    height: 42px;
+    padding: 0 24px;
+    border-radius: 10px;
+    border: none;
+    background: #2563eb;
+    color: #fff;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.btn-save:hover {
+    background: #1d4ed8;
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    text-decoration: none;
+}
+
+.btn-save:active { transform: scale(0.96); }
+
+.btn-cancel {
+    height: 42px;
+    padding: 0 20px;
+    border-radius: 10px;
+    border: 1.5px solid #e2e8f0;
+    background: #fff;
+    color: #64748b;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.btn-cancel:hover {
+    border-color: #94a3b8;
+    background: #f8fafc;
+    color: #1e293b;
+    text-decoration: none;
+}
+
+.btn-cancel:active { transform: scale(0.96); }
+
+/* ─────────────────────────────────────────
+   Utilities
+───────────────────────────────────────── */
+.m-0 { margin: 0 !important; }

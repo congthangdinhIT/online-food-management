@@ -1,0 +1,166 @@
+/* --- Tinh chỉnh từ UI Foodie --- */
+:root {
+    --primary: #FF4757;
+    --dark: #2F3542;
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --shadow: 0 10px 30px rgba(0,0,0,0.06);
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #fcfcfd;
+    color: var(--dark);
+}
+
+.fw-800 { font-weight: 800; }
+.fw-600 { font-weight: 600; }
+.letter-spacing-1 { letter-spacing: 1px; }
+
+.main-card {
+    background: white;
+    border-radius: var(--radius-lg);
+}
+
+/* Stepper Design */
+.stepper-container {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    padding: 20px 0;
+}
+
+.stepper-container::before {
+    content: "";
+    position: absolute;
+    top: 50px;
+    left: 10%;
+    right: 10%;
+    height: 3px;
+    background: #f1f3f5;
+    z-index: 1;
+}
+
+.stepper-item {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 25%;
+}
+
+.step-icon {
+    width: 60px;
+    height: 60px;
+    background: white;
+    border: 3px solid #f1f3f5;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: #adb5bd;
+    transition: all 0.4s ease;
+}
+
+.step-label {
+    margin-top: 15px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #adb5bd;
+}
+
+/* Trạng thái Stepper */
+.stepper-item.completed .step-icon {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+}
+.stepper-item.completed .step-label { color: var(--primary); }
+
+.stepper-item.active .step-icon {
+    border-color: var(--primary);
+    color: var(--primary);
+    box-shadow: 0 0 15px rgba(255, 71, 87, 0.2);
+}
+.stepper-item.active .step-label { color: var(--dark); }
+
+.stepper-item.cancelled .step-icon {
+    background: #343a40;
+    border-color: #343a40;
+    color: white;
+}
+
+/* Info Groups */
+.info-group {
+    background: #fff;
+    border-radius: var(--radius-md);
+    border: 1px solid #f1f3f5;
+}
+
+.info-heading {
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #a0aec0;
+    letter-spacing: 1px;
+    border-bottom: 1px dashed #eee;
+    padding-bottom: 12px;
+}
+
+/* Custom Table */
+.custom-table th {
+    border: none;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #adb5bd;
+    padding-bottom: 20px;
+}
+
+.custom-table td {
+    border-top: 1px solid #f8f9fa;
+}
+
+.item-img-placeholder {
+    width: 45px;
+    height: 45px;
+    background: #fff0f1;
+    color: var(--primary);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+/* Badges */
+.status-badge {
+    padding: 6px 14px;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+.status-paid { background: #E3F9E5; color: #1F7A33; }
+.status-pending { background: #FFF9E5; color: #B7791F; }
+
+.alert-custom-danger {
+    background-color: #FFF5F5;
+    border: 1px solid #FED7D7;
+    color: #C53030;
+    border-radius: var(--radius-md);
+    padding: 20px;
+}
+
+/* Total Bar */
+.total-bar {
+    color: white;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .step-icon { width: 45px; height: 45px; font-size: 1.1rem; }
+    .stepper-container::before { top: 42px; }
+    .step-label { font-size: 0.7rem; }
+}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User detail</title>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+    <link rel="stylesheet" th:href="@{/css/auth-style.css}">
+</head>
+<body>
+<div class="container mt-5">
+    <h3 class="mb-4">User Detail</h3>
+    <ul class="list-group mb-3">
+        <li class="list-group-item"><strong>ID:</strong> <span th:text="${user.id}"></span></li>
+        <li class="list-group-item"><strong>Full Name:</strong> <span th:text="${user.fullName}"></span></li>
+        <li class="list-group-item"><strong>Email:</strong> <span th:text="${user.email}"></span></li>
+        <li class="list-group-item"><strong>Phone:</strong> <span th:text="${user.phone}"></span></li>
+        <li class="list-group-item"><strong>Active:</strong> <span th:text="${user.isActive}"></span></li>
+        <li class="list-group-item"><strong>Created At:</strong> <span th:text="${user.createdAt}"></span></li>
+        <li class="list-group-item"><strong>Role:</strong> <span th:text="${user.role.roleName}"></span></li>
+    </ul>
+    <a th:href="@{/profile/edit}" class="btn btn-primary">Edit</a>
+    <a th:href="@{/menu}" class="btn btn-secondary">Back</a>
+
+
+</div>
+</body>
+</html>

@@ -1,0 +1,387 @@
+/* ═══════════════════════════════════════════════════════════
+   food-style.css  —  CSS RIÊNG cho trang Food Management
+   ⚠ File này CHỈ chứa style của trang food.
+   CSS layout/header/sidebar nằm trong layout.css
+═══════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────
+   Page Header
+───────────────────────────────────────── */
+.container-custom {
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.75rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.page-title {
+    font-size: 1.5rem !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.025em !important;
+    color: #0f172a !important;
+    display: flex;
+    align-items: center;
+}
+
+.icon-orange { margin-right: 12px; color: #ea580c; }
+
+/* ─────────────────────────────────────────
+   Header Action Buttons
+───────────────────────────────────────── */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn-back {
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 8px;
+    border: 1.5px solid #e2e8f0;
+    background: #fff;
+    color: #475569;
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.btn-back:hover {
+    border-color: #94a3b8;
+    background: #f8fafc;
+    color: #1e293b;
+    text-decoration: none;
+}
+
+.btn-category {
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 8px;
+    border: 1.5px solid #dbeafe;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.btn-category:hover {
+    background: #2563eb;
+    color: #fff;
+    border-color: #2563eb;
+    text-decoration: none;
+}
+
+.btn-add-food {
+    height: 36px;
+    padding: 0 18px;
+    border-radius: 8px;
+    border: none;
+    background: #16a34a;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.btn-add-food:hover {
+    background: #15803d;
+    color: #fff;
+    text-decoration: none;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+}
+
+.btn-add-food:active { transform: scale(0.96); }
+
+/* ─────────────────────────────────────────
+   Table Container
+───────────────────────────────────────── */
+.table-container {
+    background-color: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 4px rgba(0,0,0,.04);
+    overflow: hidden;
+}
+
+.table-header {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.table-title {
+    font-size: 1.125rem !important;
+    font-weight: 700 !important;
+    color: #1e293b;
+    margin-bottom: 2px;
+}
+
+.table-subtitle {
+    font-size: 0.75rem;
+    color: #94a3b8;
+}
+
+.table-responsive {
+    max-height: 580px !important;
+    overflow-y: auto !important;
+    overflow-x: auto !important;
+}
+
+/* ─────────────────────────────────────────
+   Food Table
+───────────────────────────────────────── */
+.food-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.food-table thead {
+    position: sticky; top: 0; z-index: 20;
+    background-color: #f8fafc;
+}
+
+.food-table th {
+    padding: 0.875rem 1.5rem;
+    font-size: 0.75rem !important;
+    text-transform: uppercase;
+    font-weight: 700 !important;
+    color: #64748b;
+    border-bottom: 2px solid #e2e8f0;
+    text-align: left;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+}
+
+.food-table th.text-center { text-align: center; }
+.food-table th.text-right  { text-align: right; }
+
+.food-table td {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+    font-size: 0.875rem !important;
+    transition: background .15s ease;
+}
+
+.food-table tr:last-child td { border-bottom: none; }
+.food-table tr:hover td { background-color: #f8fafc; }
+
+/* ─────────────────────────────────────────
+   Food Image
+───────────────────────────────────────── */
+.food-img {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1.5px solid #e2e8f0;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.food-img:hover {
+    transform: scale(1.08);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+/* ─────────────────────────────────────────
+   Food Name
+───────────────────────────────────────── */
+.food-name {
+    font-weight: 700 !important;
+    color: #1e293b;
+    font-size: 0.9rem !important;
+}
+
+/* ─────────────────────────────────────────
+   Category Badge
+───────────────────────────────────────── */
+.badge-category {
+    padding: 5px 12px !important;
+    border-radius: 8px !important;
+    font-size: 0.6875rem !important;
+    font-weight: 700 !important;
+    display: inline-flex;
+    align-items: center;
+    text-transform: uppercase;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #475569;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+}
+
+/* ─────────────────────────────────────────
+   Price
+───────────────────────────────────────── */
+.food-price {
+    font-weight: 800 !important;
+    color: #dc2626 !important;
+    font-family: 'Monaco', 'Consolas', monospace !important;
+    font-size: 0.875rem !important;
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* ─────────────────────────────────────────
+   Status Badges
+───────────────────────────────────────── */
+.badge {
+    padding: 5px 11px !important;
+    border-radius: 8px !important;
+    font-size: 0.6875rem !important;
+    font-weight: 700 !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    text-transform: uppercase;
+    border: 1px solid transparent;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+}
+
+.badge::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.badge-available {
+    background: #ecfdf5;
+    color: #059669;
+    border-color: #d1fae5;
+}
+.badge-available::before { background: #10b981; }
+
+.badge-outofstock {
+    background: #f8fafc;
+    color: #94a3b8;
+    border-color: #e2e8f0;
+}
+.badge-outofstock::before { background: #cbd5e1; }
+
+/* ─────────────────────────────────────────
+   Action Buttons
+───────────────────────────────────────── */
+.action-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-edit, .btn-delete {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1.5px solid transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.18s ease;
+}
+
+.btn-edit {
+    background: #fffbeb;
+    color: #d97706;
+    border-color: #fef3c7;
+}
+.btn-edit:hover {
+    background: #d97706;
+    color: #fff;
+    border-color: #d97706;
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+
+.btn-delete {
+    background: #fef2f2;
+    color: #dc2626;
+    border-color: #fee2e2;
+}
+.btn-delete:hover {
+    background: #dc2626;
+    color: #fff;
+    border-color: #dc2626;
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+
+.btn-edit:active, .btn-delete:active { transform: scale(0.92); }
+
+/* ─────────────────────────────────────────
+   Empty State
+───────────────────────────────────────── */
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: #94a3b8;
+    font-size: 0.875rem;
+    font-style: italic;
+}
+
+.empty-state i {
+    font-size: 2.5rem;
+    color: #e2e8f0;
+    margin-bottom: 0.75rem;
+    display: block;
+}
+
+/* ─────────────────────────────────────────
+   Scrollbar
+───────────────────────────────────────── */
+.table-responsive::-webkit-scrollbar        { width: 5px; height: 5px; }
+.table-responsive::-webkit-scrollbar-track  { background: #f1f5f9; }
+.table-responsive::-webkit-scrollbar-thumb  { background: #cbd5e1; border-radius: 10px; }
+.table-responsive::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* ─────────────────────────────────────────
+   Utilities
+───────────────────────────────────────── */
+.text-center { text-align: center !important; }
+.text-right  { text-align: right !important; }
+.m-0         { margin: 0 !important; }

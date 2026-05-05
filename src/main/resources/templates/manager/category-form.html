@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Category Form - FOS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/form-style.css}">
+</head>
+<body>
+
+<div th:replace="~{layer/header :: header(pageTitle='Category Form')}"></div>
+<div th:replace="~{layer/sidebar :: sidebar(activePage='food')}"></div>
+
+<div class="app-main-content">
+    <div class="container-custom">
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1 class="page-title">
+                <i class="fas fa-list icon-orange"></i>
+                <span th:text="${category.id != null} ? 'Edit Category' : 'Add Category'">Category Form</span>
+            </h1>
+        </div>
+
+        <!-- Form Card -->
+        <div class="form-card">
+            <div class="form-card-header">
+                <p class="form-card-title">Category Details</p>
+                <p class="form-card-subtitle">Fill in the information below to save the category</p>
+            </div>
+            <div class="form-card-body">
+                <form th:action="@{/manager/menu/categories/save}" method="post" th:object="${category}">
+                    <input type="hidden" th:field="*{id}"/>
+
+                    <!-- Category Name -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            Category Name <span class="required">*</span>
+                        </label>
+                        <input type="text"
+                               th:field="*{name}"
+                               th:classappend="${#fields.hasErrors('name')} ? 'is-error'"
+                               class="form-input"
+                               placeholder="e.g. Drinks, Main Course..."/>
+                        <span th:if="${#fields.hasErrors('name')}"
+                              th:errors="*{name}"
+                              class="form-error"></span>
+                    </div>
+
+                    <div class="form-divider"></div>
+
+                    <!-- Is Active -->
+                    <div class="form-group">
+                        <label class="form-label">Visibility</label>
+                        <label class="form-check" for="activeCheck">
+                            <input type="checkbox"
+                                   th:field="*{isActive}"
+                                   id="activeCheck"/>
+                            <div>
+                                <div class="form-check-label">Active — Visible on Menu</div>
+                                <div class="form-check-desc">Customers will be able to see this category</div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn-save">
+                            <i class="fas fa-floppy-disk"></i> Save Category
+                        </button>
+                        <a th:href="@{/manager/menu/categories}" class="btn-cancel">
+                            <i class="fas fa-xmark"></i> Cancel
+                        </a>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

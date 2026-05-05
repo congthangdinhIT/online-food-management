@@ -1,0 +1,80 @@
+/* File: main/resources/static/css/customer-menu.css */
+
+/* Thùng chứa sidebar */
+.sidebar-container {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 24px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+}
+
+/* Tiêu đề nhóm (MENU, DANH MỤC) */
+.sidebar-header {
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #a0aec0 !important;
+    margin-bottom: 20px !important;
+    display: block;
+}
+
+/* Các đường kẻ phân cách tinh tế */
+.sidebar-divider {
+    height: 1px;
+    background: #f1f5f9;
+    margin: 24px 0;
+}
+
+/* Nút liên kết (Pill Style) */
+.nav-pill {
+    display: flex !important;
+    align-items: center;
+    padding: 14px 20px !important;
+    margin-bottom: 8px !important;
+    border-radius: 16px !important;
+    color: #4a5568 !important; /* Màu xám đậm chuyên nghiệp */
+    font-size: 16px !important; /* Chữ to và rõ ràng */
+    font-weight: 600 !important;
+    text-decoration: none !important; /* GIẤU GẠCH CHÂN */
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    background: transparent;
+}
+
+/* Căn chỉnh icon và chữ */
+.nav-pill i {
+    font-size: 1.25rem !important;
+    margin-right: 16px !important;
+    color: #cbd5e0;
+    width: 24px; /* Cố định chiều rộng icon để chữ thẳng hàng */
+    display: flex;
+    justify-content: center;
+}
+
+.nav-pill i.icon-small {
+    font-size: 0.8rem !important;
+}
+
+/* Hiệu ứng di chuột (Hover) */
+.nav-pill:hover {
+    background: #f8fafc;
+    color: #ff4757 !important; /* Đổi sang màu đỏ thương hiệu */
+    transform: translateX(4px); /* Nhích nhẹ sang phải */
+}
+
+.nav-pill:hover i {
+    color: #ff4757;
+}
+
+/* Trạng thái đang được chọn (Active) */
+.nav-pill.active {
+    background: #ff4757 !important; /* Nền đỏ đậm */
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    box-shadow: 0 8px 15px rgba(255, 71, 87, 0.2);
+}
+
+.nav-pill.active i {
+    color: #ffffff;
+}

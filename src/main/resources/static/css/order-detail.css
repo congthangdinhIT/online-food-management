@@ -1,0 +1,207 @@
+/* --- 1. Kế thừa & Layout Chi tiết --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+body {
+    background-color: #f0f2f5 !important;
+    font-family: 'Inter', sans-serif !important;
+    padding: 0 !important;   /* layout.css quản lý padding */
+    color: #1e293b;
+}
+
+.container-detail {
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: 0;
+}
+
+/* Nút quay lại */
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #64748b;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    transition: all 0.2s ease;
+}
+
+.back-link:hover {
+    color: #2563eb;
+    transform: translateX(-4px);
+}
+
+/* --- 2. Card Header (Mã đơn & Thời gian) --- */
+.detail-header-card {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.order-id-label {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.025em;
+}
+
+.order-timestamp {
+    font-size: 0.875rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+/* --- 3. Grid Layout 2 Cột --- */
+.detail-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Cột trái to chứa món ăn, cột phải nhỏ chứa thông tin */
+    gap: 1.5rem;
+}
+
+/* Các Card trắng chung */
+.detail-card {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.card-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 0.75rem;
+}
+
+/* --- 4. Danh sách món ăn (Items Table) --- */
+.items-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.items-table .text-right{
+    text-align: right;
+}
+.items-table .text-center{
+    text-align: right;
+}
+.items-table th {
+    text-align: left;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: #94a3b8;
+    padding: 0.75rem 0;
+}
+
+.items-table td {
+    padding: 1rem 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.food-name {
+    font-weight: 700;
+    color: #1e293b;
+    font-size: 0.9375rem;
+}
+
+.food-qty {
+    color: #64748b;
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+.food-price {
+    font-family: 'Monaco', monospace;
+    font-weight: 700;
+    color: #0f172a;
+    text-align: right;
+}
+
+/* --- 5. Thông tin khách hàng & Giao hàng --- */
+.info-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 1rem;
+}
+
+.info-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #94a3b8;
+    text-transform: uppercase;
+}
+
+.info-value {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.address-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 0.75rem;
+    font-size: 0.875rem;
+    color: #475569;
+    line-height: 1.5;
+}
+
+/* --- 6. Tổng kết tiền (Summary) --- */
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+}
+
+.summary-total {
+    border-top: 2px solid #f1f5f9;
+    margin-top: 0.5rem;
+    padding-top: 1rem;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #2563eb;
+}
+
+/* --- 7. Tái sử dụng Badge từ order-style --- */
+/* (Bạn có thể copy phần .badge từ file order-style sang đây để đồng bộ màu sắc) */
+.badge {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+}
+
+.badge-pending { background: #fffbeb; color: #d97706; }
+.badge-confirmed { background: #eff6ff; color: #1e40af; }
+/* ... các màu khác tương tự file cũ ... */
+
+/* Ghi chú (Note) */
+.note-box {
+    border-left: 4px solid #fbbf24;
+    background: #fffbeb;
+    padding: 1rem;
+    border-radius: 4px 12px 12px 4px;
+    font-style: italic;
+    color: #92400e;
+    font-size: 0.875rem;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .detail-grid { grid-template-columns: 1fr; }
+}

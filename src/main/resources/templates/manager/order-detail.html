@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Detail - #[[${order.id}]]</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/order-detail.css}">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+
+<div th:replace="layer/header :: header"></div>
+<div th:replace="layer/sidebar :: sidebar"></div>
+
+<div class="app-main-content">
+    <div class="container-detail">
+    <a th:href="@{/orderprocess/manage}" class="back-link">
+        <i class="fas fa-arrow-left"></i> Back to Management
+    </a>
+
+    <div class="detail-header-card">
+        <div>
+            <span class="text-xs uppercase font-bold text-gray-400 block mb-1">Customer Order</span>
+            <h1 class="order-id-label" th:text="'#' + ${order.id}">#0000</h1>
+        </div>
+        <div class="text-right">
+            <p class="order-timestamp">
+                <i class="far fa-calendar-alt mr-1"></i>
+                <span th:text="${#temporals.format(order.createdAt, 'dd MMMM yyyy, HH:mm')}">17 March 2026, 08:00</span>
+            </p>
+            <div class="mt-2">
+                <span th:class="'badge badge-' + ${order.currentStatus.name().toLowerCase()}"
+                      th:text="${order.currentStatus}">PENDING</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-grid">
+
+        <div class="left-column">
+            <div class="detail-card">
+                <h2 class="card-title">
+                    <i class="fas fa-utensils text-blue-500"></i> Order Items Summary
+                </h2>
+                <table class="items-table">
+                    <thead>
+                    <tr>
+                        <th>Food Item</th>
+                        <th class="text-center">Qty</th>
+                        <th class="text-right">Price</th>
+                        <th class="text-right">Subtotal</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="item : ${order.orderItems}">
+                        <td>
+                            <div class="food-name" th:text="${item.foodItem.name}">Food Name</div>
+                            <span class="text-[10px] text-gray-400 uppercase" th:text="${item.foodItem.category.name}">Category</span>
+                        </td>
+                        <td class="text-center food-qty" th:text="'x' + ${item.quantity}">x1</td>
+                        <td class="food-price"
+                            th:text="${#numbers.formatDecimal(item.foodItem.price, 0, 'COMMA', 0, 'POINT')} + ' đ'">0 đ</td>
+                        <td class="food-price text-blue-600"
+                            th:text="${#numbers.formatDecimal(item.foodItem.price * item.quantity, 0, 'COMMA', 0, 'POINT')} + ' đ'">0 đ</td>
+                    </tr>
+                    </tbody>
+                </table>
+
+                <div class="mt-6 border-t pt-4 space-y-2">
+                    <div class="summary-row">
+                        <span class="text-gray-500">Subtotal</span>
+                        <span class="font-bold" th:text="${#numbers.formatDecimal(order.totalAmount, 0, 'COMMA', 0, 'POINT')} + ' đ'">0 đ</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="text-gray-500">Shipping Fee</span>
+                        <span class="text-green-600 font-bold italic">Free</span>
+                    </div>
+                    <div class="summary-row summary-total">
+                        <span>Grand Total</span>
+                        <span th:text="${#numbers.formatDecimal(order.totalAmount, 0, 'COMMA', 0, 'POINT')} + ' đ'">0 đ</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="right-column">
+
+            <div class="detail-card">
+                <h2 class="card-title">
+                    <i class="fas fa-user-circle text-blue-500"></i> Customer Info
+                </h2>
+                <div class="info-row">
+                    <span class="info-label">Full Name</span>
+                    <span class="info-value" th:text="${order.customer.fullName}">Customer Name</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Phone Number</span>
+                    <span class="info-value" th:text="${order.customer.phone}">090xxxxxxx</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Email</span>
+                    <span class="info-value text-sm text-gray-500" th:text="${order.customer.email}">customer@mail.com</span>
+                </div>
+            </div>
+
+            <div class="detail-card">
+                <h2 class="card-title">
+                    <i class="fas fa-truck text-blue-500"></i> Shipping Address
+                </h2>
+                <div class="address-box mb-4">
+                    <i class="fas fa-map-marker-alt text-red-500 mr-1"></i>
+                    <span th:text="${order.deliveryAddress}">123 Street, District 1, HCM City</span>
+                </div>
+
+                <div th:if="${order.currentStatus.name() == 'PENDING'}">
+                    <a th:href="@{/orderprocess/edit/{id}(id=${order.id})}"
+                       class="block w-full text-center bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-3 rounded-xl transition-all shadow-sm hover:shadow-md">
+                        <i class="fas fa-edit mr-2"></i> Update Order
+                    </a>
+                    <p class="text-[10px] text-gray-400 mt-2 text-center italic">
+                        * You can only update info while status is Pending.
+                    </p>
+                </div>
+            </div>
+
+            <div class="detail-card">
+                <h2 class="card-title">
+                    <i class="fas fa-credit-card text-blue-500"></i> Payment
+                </h2>
+                <div class="flex items-center justify-between">
+                    <span class="info-label">Method</span>
+                    <span class="font-bold text-gray-700">
+                         <i th:class="${paymentMethod == 'CASH' ? 'fas fa-money-bill-wave text-green-500 mr-1' : 'fas fa-wallet text-blue-500 mr-1'}"></i>
+                         <span th:text="${paymentMethod}">CASH</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    </div><!-- /container-detail -->
+</div><!-- /app-main-content -->
+
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Food Management - FOS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/food-style.css}">
+</head>
+<body>
+
+<div th:replace="~{layer/header :: header(pageTitle='Food Management')}"></div>
+<div th:replace="~{layer/sidebar :: sidebar(activePage='food')}"></div>
+
+<div class="app-main-content">
+    <div class="container-custom">
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1 class="page-title">
+                <i class="fas fa-utensils icon-orange"></i> Food Management
+            </h1>
+            <div class="header-actions">
+                <a th:href="@{/orderprocess/manage}" class="btn-back">
+                    <i class="fas fa-tasks"></i> Orders
+                </a>
+                <a th:href="@{/menu}" class="btn-back">
+                    <i class="fas fa-chevron-left"></i> Back to Menu
+                </a>
+                <a th:href="@{/manager/menu/categories}" class="btn-category">
+                    <i class="fas fa-list"></i> Category Management
+                </a>
+                <a th:href="@{/manager/menu/food-items/add}" class="btn-add-food">
+                    <i class="fas fa-plus"></i> Add New Food
+                </a>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-container">
+            <div class="table-header">
+                <div>
+                    <h2 class="table-title">Food Item List</h2>
+                    <p class="table-subtitle">Manage all available dishes and their status</p>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="food-table">
+                    <thead>
+                    <tr>
+                        <th>Image</th>
+                        <th>Food Name</th>
+                        <th class="text-center">Category</th>
+                        <th class="text-right">Price</th>
+                        <th class="text-center">Status</th>
+                        <th class="text-center">Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+
+                    <!-- Empty state -->
+                    <tr th:if="${#lists.isEmpty(items)}">
+                        <td colspan="6">
+                            <div class="empty-state">
+                                <i class="fas fa-bowl-food"></i>
+                                There are no dishes in the list yet.
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Food rows -->
+                    <tr th:each="item : ${items}">
+                        <td>
+                            <img th:src="${item.imageUrl != null ? item.imageUrl : 'https://via.placeholder.com/80'}"
+                                 class="food-img" alt="food"/>
+                        </td>
+                        <td>
+                            <span class="food-name" th:text="${item.name}"></span>
+                        </td>
+                        <td class="text-center">
+                            <span class="badge-category"
+                                  th:text="${item.category != null ? item.category.name : 'Uncategorized'}"></span>
+                        </td>
+                        <td class="text-right">
+                            <span class="food-price"
+                                  th:text="${#numbers.formatDecimal(item.price, 0, 'COMMA', 0, 'POINT')} + ' VND'"></span>
+                        </td>
+                        <td class="text-center">
+                            <span th:if="${item.isAvailable}" class="badge badge-available">Available</span>
+                            <span th:unless="${item.isAvailable}" class="badge badge-outofstock">Out of Stock</span>
+                        </td>
+                        <td>
+                            <div class="action-group">
+                                <a th:href="@{/manager/menu/food-items/edit/{id}(id=${item.id})}"
+                                   class="btn-edit" title="Edit">
+                                    <i class="fas fa-pen"></i>
+                                </a>
+                                <a th:href="@{/manager/menu/food-items/delete/{id}(id=${item.id})}"
+                                   class="btn-delete"
+                                   onclick="return confirm('Are you sure you want to delete this food?');"
+                                   title="Delete">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

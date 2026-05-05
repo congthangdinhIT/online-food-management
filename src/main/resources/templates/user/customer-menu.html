@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodie Express | Online Menu</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --primary: #FF4757;
+            --dark: #2F3542;
+            --radius: 20px;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #fcfcfd;
+            color: var(--dark);
+        }
+
+        /* Navbar & Profile Dropdown */
+        .navbar { background: white; border-bottom: 1px solid #eee; padding: 0.8rem 0; }
+        .profile-dropdown {
+            border: none;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            padding: 10px;
+            margin-top: 10px;
+        }
+        .profile-dropdown .dropdown-item {
+            border-radius: 10px;
+            padding: 10px 15px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .profile-dropdown .dropdown-item:hover {
+            background-color: #FFF0F1;
+            color: var(--primary);
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #FF4757 0%, #ff6b81 100%);
+            border-radius: var(--radius);
+            padding: 50px;
+            color: white;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-img { position: absolute; right: 0; bottom: -20px; width: 30%; opacity: 0.9; }
+
+        /* Sidebar Filters */
+        .filter-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 100px;
+        }
+        .cat-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--dark);
+            transition: 0.2s;
+            margin-bottom: 5px;
+            border: 1px solid transparent;
+        }
+        .cat-link:hover { background: #f8f9fa; color: var(--primary); }
+        .cat-active { background: #FFF0F1 !important; color: var(--primary) !important; font-weight: 700; border-color: rgba(255,71,87,0.1); }
+
+        /* Food Cards */
+        .food-card {
+            border: none;
+            border-radius: var(--radius);
+            background: white;
+            transition: all .3s ease;
+            box-shadow: var(--shadow);
+            height: 100%;
+        }
+        .food-card:hover { transform: translateY(-10px); }
+        .food-img { height: 180px; object-fit: cover; border-radius: var(--radius) var(--radius) 0 0; }
+        .price { color: var(--primary); font-weight: 800; font-size: 1.1rem; }
+
+        /* Floating Cart */
+        .btn-float-cart {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(255,71,87,0.4);
+            z-index: 1000;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .btn-float-cart:hover { transform: scale(1.1); color: white; }
+
+        .status-badge { padding: 5px 12px; border-radius: 10px; font-size: 0.75rem; font-weight: 700; }
+        .status-success { background: #E3F9E5; color: #1F7A33; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg sticky-top mb-4">
+    <div class="container">
+        <a class="navbar-brand fw-bold text-danger fs-3" th:href="@{/menu}">Foodie.</a>
+
+        <div class="d-flex align-items-center">
+            <a th:if="${user.role != null and user.role.roleName == 'MANAGER'}"
+               th:href="@{/orderprocess/manage}"
+               class="btn btn-outline-danger rounded-pill px-4 me-3 fw-bold btn-sm shadow-sm">
+                <i class="bi bi-speedometer2 me-2"></i>Manage Orders
+            </a>
+
+            <div class="dropdown">
+                <div class="d-flex align-items-center gap-3 cursor-pointer" data-bs-toggle="dropdown" aria-expanded="false" style="cursor: pointer;">
+                    <div class="text-end d-none d-md-block">
+                        <small class="text-muted d-block">Welcome,</small>
+                        <span class="fw-bold" th:text="${user?.fullName ?: 'Guest'}">Guest</span>
+                    </div>
+                    <img th:src="${userAvatar ?: 'https://cdn-icons-png.flaticon.com/512/1144/1144760.png'}"
+                         class="rounded-circle border p-1" width="45" height="45" alt="Avatar">
+                </div>
+
+                <ul class="dropdown-menu dropdown-menu-end profile-dropdown">
+                    <li><a class="dropdown-item" th:href="@{/profile}"><i class="bi bi-person me-2"></i> View Profile</a></li>
+                    <li><a class="dropdown-item" th:href="@{/customer/orders/history}"><i class="bi bi-clock-history me-2"></i> Order History</a></li>
+
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item text-danger" th:href="@{/logout}"><i class="bi bi-box-arrow-right me-2"></i> Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</nav>
+<div class="container">
+    <div class="hero-section shadow" th:if="${!isFilterMode}">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <span class="badge bg-white text-danger mb-3 py-2 px-3 rounded-pill fw-bold">Flash Sale 50% Off</span>
+                <h1 class="display-5 fw-800 mb-3">Hot Meals,<br>Delivered Instantly!</h1>
+                <a href="#main-menu" class="btn btn-dark rounded-pill px-5 py-2 fw-bold">Order Now</a>
+            </div>
+        </div>
+        <img src="https://www.pngarts.com/files/3/Food-PNG-Image.png" class="hero-img d-none d-lg-block">
+    </div>
+
+    <div class="row" id="main-menu">
+        <aside class="col-lg-3">
+            <div class="filter-card mb-4">
+                <h5 class="fw-bold mb-4"><i class="bi bi-funnel me-2"></i>Filters</h5>
+
+                <div class="mb-4">
+                    <label class="fw-bold mb-3 text-muted small text-uppercase d-block">Menu Type</label>
+
+                    <a th:href="@{/menu}" class="cat-link"
+                       th:classappend="${param.type == null and param.categoryId == null} ? 'cat-active'">
+                        <i class="bi bi-grid-fill me-2"></i> All Dishes
+                    </a>
+
+                    <a th:href="@{/menu(type='food')}" class="cat-link"
+                       th:classappend="${#strings.equals(param.type, 'food')} ? 'cat-active'">
+                        <i class="bi bi-egg-fried me-2"></i> Food
+                    </a>
+
+                    <a th:href="@{/menu(type='drink')}" class="cat-link"
+                       th:classappend="${#strings.equals(param.type, 'drink')} ? 'cat-active'">
+                        <i class="bi bi-cup-straw me-2"></i> Drinks
+                    </a>
+                </div>
+
+                <hr class="my-3 opacity-25">
+
+                <div class="mb-2">
+                    <label class="fw-bold mb-3 text-muted small text-uppercase d-block">Detailed Categories</label>
+                    <div th:each="cat : ${categories}">
+                        <a th:href="@{/menu(categoryId=${cat.id})}" class="cat-link"
+                           th:classappend="${param.categoryId != null and #strings.equals(param.categoryId, cat.id.toString())} ? 'cat-active'">
+                            <i class="bi bi-chevron-right small me-2"></i>
+                            <span th:text="${cat.name}">Category</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="col-lg-9">
+            <form th:action="@{/menu}" method="get" class="mb-4">
+                <div class="input-group shadow-sm rounded-pill overflow-hidden border">
+                    <span class="input-group-text bg-white border-0 ps-4"><i class="bi bi-search"></i></span>
+                    <input type="text" name="keyword" th:value="${keyword}" class="form-control border-0 py-3" placeholder="Search for food name...">
+                </div>
+            </form>
+
+            <div th:if="${!isFilterMode}" class="mb-5">
+                <h4 class="fw-bold mb-4 text-danger"><i class="bi bi-fire me-2"></i>Recommended Dishes</h4>
+                <div class="row g-4">
+                    <div class="col-md-4 col-sm-6" th:each="food : ${bestSellers}">
+                        <div class="card food-card shadow-sm border-0">
+                            <div class="position-relative">
+                                <img th:src="${food.imageUrl != null ? food.imageUrl : 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'}" class="food-img w-100" alt="Food">
+                                <span class="position-absolute top-0 end-0 m-3 badge bg-danger rounded-pill">Best Seller</span>
+                            </div>
+                            <div class="card-body text-center">
+                                <h6 class="fw-bold text-truncate" th:text="${food.name}">Food</h6>
+                                <p class="price mb-3" th:text="${#numbers.formatDecimal(food.price, 0, 'COMMA', 0, 'POINT')} + ' ₫'"></p>
+                                <form th:action="@{/cart/add}" method="post">
+                                    <input type="hidden" name="foodId" th:value="${food.id}">
+                                    <button class="btn btn-dark w-100 rounded-pill">Add to Cart</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h4 class="fw-bold mb-4">
+                <span th:if="${isFilterMode}">Filtered Results</span>
+                <span th:unless="${isFilterMode}">Main Menu</span>
+            </h4>
+
+            <div class="row g-4 mb-5">
+                <div class="col-md-4 col-sm-6" th:each="food : ${foodItems}">
+                    <div class="card food-card shadow-sm border-0">
+                        <img th:src="${food.imageUrl != null ? food.imageUrl : 'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600'}" class="food-img" alt="Food">
+                        <div class="card-body d-flex flex-column">
+                            <h6 class="fw-bold" th:text="${food.name}">Food Name</h6>
+                            <p class="text-muted small text-truncate" th:text="${food.description}">Description...</p>
+                            <div class="d-flex justify-content-between align-items-center mt-auto pt-2">
+                                <span class="price" th:text="${#numbers.formatDecimal(food.price, 0, 'COMMA', 0, 'POINT')} + ' ₫'"></span>
+                                <form th:action="@{/cart/add}" method="post">
+                                    <input type="hidden" name="foodId" th:value="${food.id}">
+                                    <button class="btn btn-outline-danger btn-sm rounded-circle p-2" style="width:40px;height:40px;"><i class="bi bi-plus-lg"></i></button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 text-center py-5" th:if="${#lists.isEmpty(foodItems)}">
+                    <i class="bi bi-search fs-1 text-muted"></i>
+                    <p class="mt-3 text-muted">No dishes found matching your search.</p>
+                </div>
+            </div>
+
+            <div class="mt-5 pt-5 border-top" th:if="${!isFilterMode and user.id != null}">
+                <h4 class="fw-bold mb-4"><i class="bi bi-clock-history me-2 text-primary"></i>Recent Orders</h4>
+                <div class="bg-white rounded-4 shadow-sm overflow-hidden border">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                        <tr>
+                            <th class="ps-4">Order ID</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Order Date</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="order : ${orders}">
+                            <td class="ps-4 fw-bold" th:text="'#ORD-' + ${order.id}"></td>
+                            <td class="text-danger fw-bold" th:text="${#numbers.formatDecimal(order.totalAmount, 0, 'COMMA', 0, 'POINT')} + ' ₫'"></td>
+                            <td><span class="status-badge status-success" th:text="${order.currentStatus}"></span></td>
+                            <td th:text="${#temporals.format(order.createdAt, 'dd/MM/yyyy HH:mm')}"></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<a th:href="@{/cart}" class="btn-float-cart shadow-lg">
+    <i class="bi bi-bag-fill fs-3"></i>
+    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-dark border" th:text="${cartSize}">0</span>
+</a>
+
+<footer class="py-5 mt-5 bg-white border-top text-center text-muted small">
+    © 2026 Foodie Delivery Project | ASM1 FOS
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

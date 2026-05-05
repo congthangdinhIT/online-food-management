@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<body>
+<!--
+    SIDEBAR FRAGMENT
+    Dùng: <div th:replace="layer/sidebar :: sidebar"></div>
+    CSS : /css/layout.css
+-->
+<aside class="app-sidebar" id="appSidebar" th:fragment="sidebar">
+
+    <nav class="sidebar-nav">
+
+        <div class="nav-section">Overview</div>
+
+        <a class="nav-item" th:href="@{/menu}"
+           th:classappend="${activePage == 'dashboard'} ? ' active'" data-tip="Dashboard">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+                <rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
+            </svg>
+            <span class="nav-label">Menu</span>
+        </a>
+        <div class="nav-divider"></div>
+        <div class="nav-section">Manage</div>
+
+        <a class="nav-item" th:href="@{/orderprocess/manage}"
+           th:classappend="${activePage == 'orders'} ? ' active'" data-tip="Đơn hàng">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                <line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+            <span class="nav-label">Orders Management</span>
+            <span class="nav-badge nav-badge-warn"
+                  th:if="${pendingCount != null and pendingCount > 0}"
+                  th:text="${pendingCount}">0</span>
+        </a>
+
+        <div class="nav-item has-sub" id="subProductToggle" onclick="toggleSub('subProduct',this)" data-tip="Sản phẩm">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                <line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+            <span class="nav-label">Product</span>
+            <svg class="s-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 18 15 12 9 6"/>
+            </svg>
+        </div>
+        <div class="nav-sub" id="subProduct">
+            <a class="nav-item" th:href="@{/manager/menu/food-items}"   th:classappend="${activePage == 'products-list'} ? ' active'">Product List</a>
+            <a class="nav-item" th:href="@{/manager/menu/categories}" th:classappend="${activePage == 'products-cat'} ? ' active'">Category</a>
+        </div>
+
+        <div class="nav-item has-sub" id="subUserToggle" onclick="toggleSub('subUser',this)" data-tip="Người dùng">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            <span class="nav-label">Customer</span>
+            <svg class="s-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 18 15 12 9 6"/>
+            </svg>
+        </div>
+        <div class="nav-sub" id="subUser">
+            <a class="nav-item" th:href="@{/users/list}"   th:classappend="${activePage == 'users-list'} ? ' active'">Customer List</a>
+            <a class="nav-item" th:href="@{/users/roles}"  th:classappend="${activePage == 'users-roles'} ? ' active'">Role</a>
+        </div>
+        <a class="nav-item" th:href="@{/reports}" th:classappend="${activePage == 'reports'} ? ' active'" data-tip="Báo cáo">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+            <span class="nav-label">Report</span>
+        </a>
+
+    </nav>
+
+    <div class="sidebar-footer">
+        <div class="footer-card">
+            <div class="footer-dot"></div>
+            <div class="footer-text">
+                <strong th:text="${appVersion ?: 'v1.0.0'}">v1.0.0</strong>
+                <span>Hệ thống hoạt động tốt</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            var sb  = document.getElementById('appSidebar');
+            var btn = document.getElementById('sidebarToggleBtn');
+            if (localStorage.getItem('sidebarCollapsed') === 'true') {
+                if (sb)  sb.classList.add('collapsed');
+                if (btn) btn.classList.add('collapsed-icon');
+                document.body.classList.add('sidebar-collapsed');
+            }
+        })();
+
+        function toggleSub(id, triggerEl) {
+            var sub = document.getElementById(id);
+            var open = sub.classList.contains('open');
+            document.querySelectorAll('.nav-sub.open').forEach(function(el){ el.classList.remove('open'); });
+            document.querySelectorAll('.nav-item.has-sub.open').forEach(function(el){ el.classList.remove('open'); });
+            if (!open) { sub.classList.add('open'); triggerEl.classList.add('open'); }
+        }
+
+        document.querySelectorAll('.nav-sub').forEach(function(sub) {
+            if (sub.querySelector('.nav-item.active')) {
+                sub.classList.add('open');
+                var t = document.getElementById(sub.id + 'Toggle');
+                if (t) t.classList.add('open');
+            }
+        });
+    </script>
+</aside>
+
+
+</body>
+</html>

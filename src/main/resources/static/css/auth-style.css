@@ -1,0 +1,36 @@
+body {
+    background-color: #f8f9fa; /* nền xám nhạt */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh; /* chiếm toàn bộ chiều cao màn hình */
+    margin: 0;
+}
+
+/* Container của form */
+.container {
+    max-width: 400px;          /* giới hạn chiều rộng */
+    background-color: #fff;    /* nền trắng */
+    padding: 30px;
+    border-radius: 8px;        /* bo góc */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1); /* đổ bóng nhẹ */
+}
+
+/* Tiêu đề */
+h3 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* Nút login */
+button.btn-primary {
+    width: 100%; /* nút chiếm toàn bộ chiều ngang */
+}
+
+/* Link dưới form */
+a.btn-link {
+    display: block;
+    text-align: center;
+    margin-top: 10px;
+}
